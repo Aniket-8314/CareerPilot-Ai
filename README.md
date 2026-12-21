@@ -1,5 +1,8 @@
 # CareerPilot AI — Autonomous AI Career Agent
 
+[![CI](https://github.com/Aniket-8314/CareerPilot-Ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Aniket-8314/CareerPilot-Ai/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 An autonomous full-stack AI career assistant that understands a candidate's resume, performs semantic job search with **Sentence Transformers + PostgreSQL `pgvector`**, ranks opportunities using a **5-factor weighted scoring engine**, and guides candidates through **tool-calling conversations** with **persistent memory** and **application preparation**.
 
 ---
@@ -130,12 +133,25 @@ npm run dev
 ```
 The Vite dev server runs on **http://localhost:5173** and proxies `/api/*` to **http://localhost:8000**.
 
-### Running Tests
+### Running Tests & Ranking Evaluation
 ```bash
 cd backend
 pytest -v
+python eval_ranking.py
 ```
 Tests cover the 5-factor weighted ranking engine, resume parsing, and end-to-end API flows (auth, resume parsing, semantic search, multi-turn agent chat, memory persistence, and application prep).
+
+### Offline Retrieval & Ranking Benchmark (`eval_ranking.py`)
+
+Evaluated across 6 benchmark queries and 24 job postings using deterministic fallback embeddings (`CAREERPILOT_FAKE_EMBEDDINGS=1`):
+
+| Strategy | P@5 | R@5 | MRR | NDCG@5 |
+| :--- | :---: | :---: | :---: | :---: |
+| `keyword_baseline` | 0.533 | 0.733 | 1.000 | 0.811 |
+| `semantic_only` | 0.633 | 0.900 | 1.000 | 0.887 |
+| `careerpilot_5factor` | 0.633 | 0.878 | 1.000 | 0.875 |
+
+Under the fallback benchmark, `careerpilot_5factor` improves over `keyword_baseline` by **+0.100 P@5**, **+0.145 R@5**, and **+0.064 NDCG@5**. Run `python eval_ranking.py` without `CAREERPILOT_FAKE_EMBEDDINGS` to evaluate with live `all-MiniLM-L6-v2` embeddings.
 
 ---
 
