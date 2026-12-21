@@ -5,6 +5,8 @@
 
 An autonomous full-stack AI career assistant that understands a candidate's resume, performs semantic job search with **Sentence Transformers + PostgreSQL `pgvector`**, ranks opportunities using a **5-factor weighted scoring engine**, and guides candidates through **tool-calling conversations** with **persistent memory** and **application preparation**.
 
+**Live Demo:** https://careerpilot-frontend-c0qj.onrender.com
+
 ---
 
 ## Architecture
