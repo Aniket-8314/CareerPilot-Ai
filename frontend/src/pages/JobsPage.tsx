@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Briefcase, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { api } from '../api/client';
 import { JobCard } from '../components/JobCard';
 import { MatchBreakdownModal } from '../components/MatchBreakdownModal';
@@ -97,17 +97,43 @@ export function JobsPage() {
     }
   };
 
+  const topScore = results.length > 0 ? results[0].match_score : 0;
+
   return (
     <div className="p-6 md:p-8 max-w-6xl mx-auto w-full space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold text-white">Semantic Job Search & Ranking</h2>
-        <p className="text-sm text-slate-400 mt-1">
-          Natural-language search powered by Sentence Transformers + pgvector, ranked across 5 weighted dimensions.
-        </p>
+      {/* Bento Header Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div className="md:col-span-8 bento-card p-5 bg-gradient-to-br from-slate-900/90 to-indigo-950/30">
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-300 mb-1.5">
+            <Sparkles className="w-3.5 h-3.5" />
+            pgvector Cosine Retrieval + 5-Factor Ranker
+          </div>
+          <h2 className="text-2xl font-bold text-white tracking-tight">Semantic Job Search &amp; Ranking</h2>
+          <p className="text-sm text-slate-400 mt-1">
+            Natural-language search encoded with Sentence Transformers and ranked across skills, semantics, experience, location, and education.
+          </p>
+        </div>
+
+        <div className="md:col-span-4 grid grid-cols-2 gap-3">
+          <div className="bento-card p-4 flex flex-col justify-between">
+            <Briefcase className="w-4 h-4 text-indigo-400" />
+            <div>
+              <div className="text-2xl font-bold text-white">{results.length}</div>
+              <div className="text-xs text-slate-400">Ranked Matches</div>
+            </div>
+          </div>
+          <div className="bento-card p-4 flex flex-col justify-between">
+            <Sparkles className="w-4 h-4 text-emerald-400" />
+            <div>
+              <div className="text-2xl font-bold text-emerald-300">{topScore}%</div>
+              <div className="text-xs text-slate-400">Top Match Score</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Search Form */}
-      <form onSubmit={handleSearchSubmit} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+      <form onSubmit={handleSearchSubmit} className="bento-card p-4 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -116,20 +142,20 @@ export function JobsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Describe your ideal role (e.g. remote Python & AI internship at a startup)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition-colors shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-medium transition-all shrink-0 shadow-md shadow-indigo-500/15"
           >
             {loading ? 'Searching...' : 'Search & Rank'}
           </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs">
-          <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer">
+          <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 cursor-pointer">
             <input
               type="checkbox"
               checked={remoteOnly}
@@ -142,7 +168,7 @@ export function JobsPage() {
           <select
             value={experienceLevel}
             onChange={(e) => setExperienceLevel(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300"
+            className="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300"
           >
             <option value="">All Levels</option>
             <option value="Internship">Internship</option>
@@ -154,7 +180,7 @@ export function JobsPage() {
           <select
             value={companyType}
             onChange={(e) => setCompanyType(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300"
+            className="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300"
           >
             <option value="">All Company Types</option>
             <option value="Startup">Startup</option>
@@ -165,7 +191,7 @@ export function JobsPage() {
           <button
             type="button"
             onClick={() => setShowWeights(!showWeights)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 ml-auto"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 ml-auto"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             Ranking Weights
@@ -173,7 +199,7 @@ export function JobsPage() {
         </div>
 
         {showWeights && (
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-3 border-t border-slate-800 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-3 border-t border-slate-800/80 text-xs">
             {(
               [
                 ['skill_match', 'Skill Match'],
@@ -183,10 +209,10 @@ export function JobsPage() {
                 ['education_eligibility', 'Education'],
               ] as const
             ).map(([key, label]) => (
-              <div key={key}>
-                <div className="flex justify-between text-slate-400 mb-1">
+              <div key={key} className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
+                <div className="flex justify-between text-slate-400 mb-1.5">
                   <span>{label}</span>
-                  <span>{Math.round(weights[key] * 100)}%</span>
+                  <span className="text-indigo-300 font-semibold">{Math.round(weights[key] * 100)}%</span>
                 </div>
                 <input
                   type="range"
@@ -197,7 +223,7 @@ export function JobsPage() {
                   onChange={(e) =>
                     setWeights((prev) => ({ ...prev, [key]: parseFloat(e.target.value) }))
                   }
-                  className="w-full accent-brand-500"
+                  className="w-full accent-indigo-500"
                 />
               </div>
             ))}
@@ -205,7 +231,7 @@ export function JobsPage() {
         )}
       </form>
 
-      {/* Results */}
+      {/* Bento Job Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {results.map((r) => (
           <JobCard

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Upload, Sparkles, CheckCircle2, Code2, GraduationCap, Award } from 'lucide-react';
+import { Upload, Sparkles, CheckCircle2, Code2, GraduationCap, Award, Compass } from 'lucide-react';
 import { api } from '../api/client';
 import type { CandidateProfile } from '../types';
 
@@ -84,30 +84,30 @@ export function ResumePage() {
 
   return (
     <div className="p-6 md:p-8 max-w-6xl mx-auto w-full space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold text-white">Intelligent Resume Understanding</h2>
+      <div className="bento-card p-5 bg-gradient-to-br from-slate-900/90 to-indigo-950/30">
+        <h2 className="text-2xl font-bold text-white tracking-tight">Intelligent Resume Understanding</h2>
         <p className="text-sm text-slate-400 mt-1">
-          Upload a PDF, DOCX, or TXT resume (or paste text) to extract structured skills, projects, education, and semantic embeddings.
+          Upload a PDF, DOCX, or TXT resume (or paste text) to extract structured JSON skills, projects, education, and 384-dim semantic embeddings.
         </p>
       </div>
 
       {error && (
-        <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">
+        <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">
           {error}
         </div>
       )}
       {statusMsg && (
-        <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4" />
           {statusMsg}
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Upload & Text Input */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-          <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-700 hover:border-brand-500 rounded-xl p-6 cursor-pointer transition-colors">
-            <Upload className="w-7 h-7 text-brand-500 mb-2" />
+        <div className="lg:col-span-5 bento-card p-5 space-y-4">
+          <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-700/80 hover:border-indigo-500 rounded-xl p-6 cursor-pointer transition-colors bg-slate-950/50">
+            <Upload className="w-7 h-7 text-indigo-400 mb-2" />
             <span className="text-sm font-medium text-white">Upload Resume (PDF, DOCX, TXT)</span>
             <span className="text-xs text-slate-400 mt-1">Click to browse files</span>
             <input type="file" accept=".pdf,.docx,.txt" onChange={handleFileUpload} className="hidden" />
@@ -119,7 +119,7 @@ export function ResumePage() {
               <button
                 type="button"
                 onClick={() => setResumeText(SAMPLE_RESUME)}
-                className="text-xs text-brand-500 hover:text-indigo-400"
+                className="text-xs text-indigo-400 hover:text-indigo-300"
               >
                 Load Sample Resume
               </button>
@@ -129,47 +129,49 @@ export function ResumePage() {
               value={resumeText}
               onChange={(e) => setResumeText(e.target.value)}
               placeholder="Paste your resume content here..."
-              className="w-full rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs text-slate-200 focus:outline-none focus:border-brand-500"
+              className="w-full rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
             />
           </div>
 
           <button
             onClick={handleParseText}
             disabled={parsing}
-            className="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-sm font-medium flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 text-white text-sm font-medium flex items-center justify-center gap-2 transition-all shadow-md shadow-indigo-500/15"
           >
             <Sparkles className="w-4 h-4" />
             {parsing ? 'Extracting Structured Profile...' : 'Extract Structured Profile'}
           </button>
         </div>
 
-        {/* Structured Profile Output */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-5">
+        {/* Structured Profile Bento Grid */}
+        <div className="lg:col-span-7">
           {!profile ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-12 text-slate-400 text-sm">
+            <div className="bento-card p-12 flex flex-col items-center justify-center text-center text-slate-400 text-sm">
               No profile extracted yet. Upload a resume or load the sample to get started.
             </div>
           ) : (
-            <>
-              <div className="flex items-start justify-between border-b border-slate-800 pb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Hero Tile */}
+              <div className="sm:col-span-2 bento-card p-5 flex items-start justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-bold text-white">{profile.name || 'Candidate'}</h3>
-                  <p className="text-xs text-slate-400 mt-1">{profile.summary}</p>
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">{profile.summary}</p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-brand-600/20 text-indigo-300 border border-brand-500/30 text-xs font-medium shrink-0">
+                <span className="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 text-xs font-medium shrink-0">
                   {profile.experience_level}
                 </span>
               </div>
 
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                  <Code2 className="w-3.5 h-3.5" /> Skills & Languages
+              {/* Skills Tile */}
+              <div className="sm:col-span-2 bento-card p-5">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                  <Code2 className="w-3.5 h-3.5 text-indigo-400" /> Skills &amp; Languages
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {profile.skills.map((s) => (
                     <span
                       key={s}
-                      className="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 border border-slate-700"
+                      className="text-xs px-2.5 py-1 rounded-lg bg-slate-950/80 text-slate-200 border border-slate-800"
                     >
                       {s}
                     </span>
@@ -177,44 +179,51 @@ export function ResumePage() {
                 </div>
               </div>
 
-              {profile.interests.length > 0 && (
-                <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                    Career Interests
-                  </h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    {profile.interests.map((int) => (
+              {/* Interests Tile */}
+              <div className="bento-card p-5">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                  <Compass className="w-3.5 h-3.5 text-cyan-400" /> Career Interests
+                </h4>
+                <div className="flex flex-wrap gap-1.5">
+                  {profile.interests.length > 0 ? (
+                    profile.interests.map((int) => (
                       <span
                         key={int}
-                        className="text-xs px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20"
+                        className="text-xs px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-500/20"
                       >
                         {int}
                       </span>
-                    ))}
-                  </div>
+                    ))
+                  ) : (
+                    <span className="text-xs text-slate-500">None detected</span>
+                  )}
                 </div>
-              )}
+              </div>
 
-              {profile.education.length > 0 && (
-                <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                    <GraduationCap className="w-3.5 h-3.5" /> Education
-                  </h4>
-                  <div className="space-y-1.5 text-xs text-slate-300">
-                    {profile.education.map((edu, idx) => (
-                      <div key={idx} className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
-                        <span className="font-medium text-white">{edu.degree}</span>
-                        {edu.institution && ` — ${edu.institution}`}
+              {/* Education Tile */}
+              <div className="bento-card p-5">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                  <GraduationCap className="w-3.5 h-3.5 text-emerald-400" /> Education
+                </h4>
+                <div className="space-y-2 text-xs text-slate-300">
+                  {profile.education.length > 0 ? (
+                    profile.education.map((edu, idx) => (
+                      <div key={idx} className="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800">
+                        <div className="font-medium text-white">{edu.degree}</div>
+                        {edu.institution && <div className="text-slate-400 mt-0.5">{edu.institution}</div>}
                       </div>
-                    ))}
-                  </div>
+                    ))
+                  ) : (
+                    <span className="text-xs text-slate-500">None detected</span>
+                  )}
                 </div>
-              )}
+              </div>
 
+              {/* Achievements Tile */}
               {profile.achievements.length > 0 && (
-                <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                    <Award className="w-3.5 h-3.5" /> Achievements
+                <div className="sm:col-span-2 bento-card p-5">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center gap-1.5">
+                    <Award className="w-3.5 h-3.5 text-amber-400" /> Achievements
                   </h4>
                   <ul className="list-disc list-inside text-xs text-slate-300 space-y-1">
                     {profile.achievements.map((a, idx) => (
@@ -223,7 +232,7 @@ export function ResumePage() {
                   </ul>
                 </div>
               )}
-            </>
+            </div>
           )}
         </div>
       </div>
