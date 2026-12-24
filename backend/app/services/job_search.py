@@ -1,5 +1,7 @@
 """Semantic job search using pgvector cosine distance + multi-factor ranking."""
 
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import cast
 from sqlalchemy.orm import Session
 
 from app.models import CandidateProfile, Job, UserMemory
@@ -51,7 +53,7 @@ def search_and_rank_jobs(
     candidate_pool_size = max(limit * 4, 50)
     if query_embedding and db.bind and db.bind.dialect.name == "postgresql":
         candidates = (
-            q.order_by(Job.embedding.cosine_distance(query_embedding))
+            q.order_by(Job.embedding.op("<=>")(cast(query_embedding, Vector(len(query_embedding)))))
             .limit(candidate_pool_size)
             .all()
         )

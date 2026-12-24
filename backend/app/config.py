@@ -1,18 +1,26 @@
 """Application configuration using Pydantic settings."""
 
 from functools import lru_cache
+from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
 
 
 class Settings(BaseSettings):
     """Runtime settings loaded from environment variables or .env."""
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=(".env", str(ROOT_ENV)),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
     APP_NAME: str = "CareerPilot AI"
     DEBUG: bool = False
 
     DATABASE_URL: str = "postgresql+psycopg2://careerpilot:careerpilot_secret@localhost:5432/careerpilot"
+    DATABASE_URL_UNPOOLED: str = ""
 
     JWT_SECRET_KEY: str = "careerpilot-dev-secret-key-change-in-production"
     JWT_ALGORITHM: str = "HS256"
@@ -20,7 +28,7 @@ class Settings(BaseSettings):
 
     LLM_PROVIDER: str = "gemini"  # "gemini", "openai", or "local"
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-2.5-flash"
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     OPENAI_API_KEY: str = ""
     OPENAI_MODEL: str = "gpt-4o-mini"
 
