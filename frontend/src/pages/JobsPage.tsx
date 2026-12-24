@@ -103,30 +103,36 @@ export function JobsPage() {
     <div className="p-6 md:p-8 max-w-6xl mx-auto w-full space-y-6">
       {/* Bento Header Grid */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <div className="md:col-span-8 bento-card p-5 bg-gradient-to-br from-slate-900/90 to-indigo-950/30">
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-300 mb-1.5">
+        <div className="md:col-span-8 bento-hero p-5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300 mb-1.5">
             <Sparkles className="w-3.5 h-3.5" />
             pgvector Cosine Retrieval + 5-Factor Ranker
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">Semantic Job Search &amp; Ranking</h2>
-          <p className="text-sm text-slate-400 mt-1">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+            Semantic Job Search &amp; Ranking
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Natural-language search encoded with Sentence Transformers and ranked across skills, semantics, experience, location, and education.
           </p>
         </div>
 
         <div className="md:col-span-4 grid grid-cols-2 gap-3">
           <div className="bento-card p-4 flex flex-col justify-between">
-            <Briefcase className="w-4 h-4 text-indigo-400" />
+            <Briefcase className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             <div>
-              <div className="text-2xl font-bold text-white">{results.length}</div>
-              <div className="text-xs text-slate-400">Ranked Matches</div>
+              <div className="text-2xl font-bold font-mono text-slate-900 dark:text-white">
+                {results.length}
+              </div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">Ranked Matches</div>
             </div>
           </div>
           <div className="bento-card p-4 flex flex-col justify-between">
-            <Sparkles className="w-4 h-4 text-emerald-400" />
+            <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <div>
-              <div className="text-2xl font-bold text-emerald-300">{topScore}%</div>
-              <div className="text-xs text-slate-400">Top Match Score</div>
+              <div className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-300">
+                {topScore}%
+              </div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">Top Match Score</div>
             </div>
           </div>
         </div>
@@ -142,33 +148,33 @@ export function JobsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Describe your ideal role (e.g. remote Python & AI internship at a startup)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bento-input"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-medium transition-all shrink-0 shadow-md shadow-indigo-500/15"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-semibold transition-all shrink-0 shadow-md shadow-indigo-500/15"
           >
             {loading ? 'Searching...' : 'Search & Rank'}
           </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs">
-          <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 cursor-pointer">
+          <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 cursor-pointer">
             <input
               type="checkbox"
               checked={remoteOnly}
               onChange={(e) => setRemoteOnly(e.target.checked)}
-              className="rounded border-slate-700"
+              className="rounded border-slate-300 dark:border-slate-700 accent-indigo-600"
             />
-            <span className="text-slate-300">Remote Only</span>
+            <span className="text-slate-700 dark:text-slate-300 font-medium">Remote Only</span>
           </label>
 
           <select
             value={experienceLevel}
             onChange={(e) => setExperienceLevel(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300"
+            className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
           >
             <option value="">All Levels</option>
             <option value="Internship">Internship</option>
@@ -180,7 +186,7 @@ export function JobsPage() {
           <select
             value={companyType}
             onChange={(e) => setCompanyType(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300"
+            className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
           >
             <option value="">All Company Types</option>
             <option value="Startup">Startup</option>
@@ -191,7 +197,7 @@ export function JobsPage() {
           <button
             type="button"
             onClick={() => setShowWeights(!showWeights)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 ml-auto"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium ml-auto"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             Ranking Weights
@@ -199,7 +205,7 @@ export function JobsPage() {
         </div>
 
         {showWeights && (
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-3 border-t border-slate-800/80 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-3 border-t border-slate-200/80 dark:border-slate-800/80 text-xs">
             {(
               [
                 ['skill_match', 'Skill Match'],
@@ -209,10 +215,15 @@ export function JobsPage() {
                 ['education_eligibility', 'Education'],
               ] as const
             ).map(([key, label]) => (
-              <div key={key} className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
-                <div className="flex justify-between text-slate-400 mb-1.5">
+              <div
+                key={key}
+                className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80"
+              >
+                <div className="flex justify-between text-slate-600 dark:text-slate-400 mb-1.5">
                   <span>{label}</span>
-                  <span className="text-indigo-300 font-semibold">{Math.round(weights[key] * 100)}%</span>
+                  <span className="font-mono text-indigo-600 dark:text-indigo-300 font-semibold">
+                    {Math.round(weights[key] * 100)}%
+                  </span>
                 </div>
                 <input
                   type="range"
@@ -223,7 +234,7 @@ export function JobsPage() {
                   onChange={(e) =>
                     setWeights((prev) => ({ ...prev, [key]: parseFloat(e.target.value) }))
                   }
-                  className="w-full accent-indigo-500"
+                  className="w-full accent-indigo-600"
                 />
               </div>
             ))}

@@ -2,25 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #020617;
-  color: #f1f5f9;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+@layer base {
+  body {
+    @apply font-sans antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200;
+  }
 }
 
 .bg-bento-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dark .bg-bento-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 .bento-card {
-  @apply bg-slate-900/75 backdrop-blur-xl border border-slate-800/80 rounded-2xl transition-all duration-200;
+  @apply bg-white/90 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/80 rounded-2xl shadow-sm dark:shadow-none transition-all duration-200;
 }
 
 .bento-card-hover {
-  @apply bento-card hover:border-indigo-500/40 hover:bg-slate-900/90 hover:shadow-lg hover:shadow-indigo-500/5;
+  @apply bento-card hover:border-indigo-400/60 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-slate-900/95 hover:shadow-lg hover:shadow-indigo-500/10 dark:hover:shadow-indigo-500/5;
+}
+
+.bento-hero {
+  @apply bento-card bg-gradient-to-br from-white via-indigo-50/50 to-violet-50/50 dark:from-slate-900/90 dark:via-slate-900/80 dark:to-indigo-950/35;
+}
+
+.bento-input {
+  @apply bg-slate-50/90 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15;
 }
 
 ::-webkit-scrollbar {
@@ -31,9 +46,9 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: rgba(100, 116, 139, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(100, 116, 139, 0.45);
 }
